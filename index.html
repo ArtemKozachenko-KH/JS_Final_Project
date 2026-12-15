@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+
+</head>
+
+<body>
+
+    <aside id="category">
+        <select id="cat-output">
+        </select>
+        <template id="cat-template">
+            <option value="{{id}}">{{title}} {{productQuantity}}</option>
+        </template>
+    </aside>
+
+    <div id="catalog">
+        <template id="template">
+            <div class="product">
+                <div class="product-image">
+                    <img src={{image}} alt="{{title}}">
+                    <span class="favorite">♡</span>
+                </div>
+
+                <div class="product-text">
+                    <h3 class="name">{{title}}</h3>
+                    <p class="rate">★★★★★</p>
+
+                    <span class="new-price">
+                        <h2>{{price}}$<span style="font-size:14px">/шт</span></h2>
+                    </span>
+
+                </div>
+            </div>
+        </template>
+
+    </div>
+
+
+    <script src="mustache.min.js"></script>
+    <script src="scripts.js"></script>
+</body>
+
+</html>
