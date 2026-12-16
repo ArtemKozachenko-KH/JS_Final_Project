@@ -10,6 +10,63 @@ body {
 
 
 
+#header {
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+#searchBlock {
+    justify-content: center;
+    width: 50%;
+}
+
+#search {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0px 3px 0px;
+}
+
+#searchOut {
+    position: absolute;
+}
+
+.findedProduct {
+    width: 70%;
+    display: flex;
+    align-items: center;
+    border: 1px solid black;
+    background-color: rgb(241, 240, 240);
+}
+
+.findedProduct img {
+    width: 10%;
+}
+
+.findedProduct div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 15px;
+}
+
+.findedProduct h1 {
+    white-space: nowrap;
+}
+
+.showResult {
+    width: 70%;
+    height: 5vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgb(68, 68, 68);
+    background-color: rgb(213, 227, 255);
+}
+
 #catalog {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -83,4 +140,3 @@ body {
 .available {
     margin-left: 10px;
 }
-

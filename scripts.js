@@ -34,7 +34,7 @@ class CatalogService {
         output.innerHTML = "";
 
         list.forEach(product => {
-            let renderedHtml = Mustache.render(template, product);
+            let renderedHtml = Mustache.render(catalogTemplate, product);
             output.insertAdjacentHTML("beforeend", renderedHtml);
             output.lastElementChild.lastElementChild.appendChild(this.checkAvailable(product));
         });
@@ -75,7 +75,7 @@ class CatalogService {
 
     getProductListById(productId) {
         let catProductsList = []
-        let j=0;
+        let j = 0;
         for (let i = 0; i < this.productsList.length; i++) {
             if (this.productsList[i].id == productId[j]) {
                 catProductsList.push(this.productsList[i]);
@@ -143,7 +143,7 @@ class CategoryService {
 
         this.categoryList.forEach(category => {
             if (category.productQuantity > 0) {
-                let renderedHtml = Mustache.render(catTemplate, category);
+                let renderedHtml = Mustache.render(categoryTemplate, category);
                 catOutput.insertAdjacentHTML("beforeend", renderedHtml);
             }
         });
@@ -159,20 +159,77 @@ class CategoryService {
 
 }
 
+class SearchService {
+    findedProducts = [];
+
+    findProducts(text) {
+        this.findedProducts = [];
+        if (text.length >= 3) {
+
+            for (let i = 0; i < catalog.productsList.length; i++) {
+                if (catalog.productsList[i].title.toLowerCase().includes(text.toLowerCase())) {
+                    this.findedProducts.push(catalog.productsList[i])
+                }
+            }
+            return this.findedProducts;
+        }
+        return [];
+    }
+
+    showSearchProducts(listProducts) {
+        searchOutput.innerHTML = "";
+
+        for (let i = 0; i < listProducts.length; i++) {
+            if (i == 5) {
+                break;
+            }
+            let renderedHtml = Mustache.render(searchTemplate, listProducts[i]);
+            searchOutput.insertAdjacentHTML("beforeend", renderedHtml);
+        }
+        if (listProducts.length > 0) {
+            searchOutput.appendChild(showResult);
+            showResult.innerHTML = `<h2>Show All Results (${listProducts.length})</h2>`;
+        }
+
+    }
+}
 
 
 
 
 
 
-let template = document.querySelector("#template").innerHTML;
-let catTemplate = document.querySelector("#cat-template").innerHTML;
+let catalogTemplate = document.querySelector("#catalogTemplate").innerHTML;
+let categoryTemplate = document.querySelector("#categoryTemplate").innerHTML;
+let searchTemplate = document.querySelector("#searchTemplate").innerHTML;
+
 let output = document.querySelector("#catalog");
-let catOutput = document.querySelector("#cat-output");
+let catOutput = document.querySelector("#categoryOut");
+let searchInput = document.querySelector("#search");
+let searchOutput = document.querySelector("#searchOut")
+
 let catalog = new CatalogService;
 let category = new CategoryService;
+let search = new SearchService;
+
+let showResult = document.createElement("button");
+showResult.className = "showResult";
+
 
 catalog.checkCatalog()
     .then(() => category.checkCategory());
 
 catOutput.addEventListener("change", () => catalog.renderCatalog(catalog.getProductListById(category.getCategoryProductsId(catOutput.value))))
+searchInput.addEventListener("input", () => search.showSearchProducts(search.findProducts(searchInput.value)))
+
+showResult.addEventListener("click", () => {
+    catalog.renderCatalog(search.findedProducts);
+    searchOutput.innerHTML = "";
+});
+
+searchInput.addEventListener("keydown", function (event) {
+    if (event.key == "Enter" && search.findProducts.length>0) {
+        catalog.renderCatalog(search.findedProducts);
+        searchOutput.innerHTML = "";
+    }
+});

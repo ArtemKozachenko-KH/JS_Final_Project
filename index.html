@@ -10,17 +10,32 @@
 </head>
 
 <body>
+    <div id="header">
+        <div id="searchBlock">
+            <input type="search" id="search" placeholder="Search...">
+            <div id = "searchOut"></div>
+            <template id ="searchTemplate">
+                <div class = "findedProduct">
+                    <img src = {{image}} alt ="{{title}}">
+                    <div>
+                        <h2>{{title}}</h2>
+                        <h1>{{price}}$</h1>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
 
     <aside id="category">
-        <select id="cat-output">
+        <select id="categoryOut">
         </select>
-        <template id="cat-template">
+        <template id="categoryTemplate">
             <option value="{{id}}">{{title}} {{productQuantity}}</option>
         </template>
     </aside>
 
     <div id="catalog">
-        <template id="template">
+        <template id="catalogTemplate">
             <div class="product">
                 <div class="product-image">
                     <img src={{image}} alt="{{title}}">
