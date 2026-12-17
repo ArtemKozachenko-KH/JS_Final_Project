@@ -1,5 +1,7 @@
 class CatalogService {
     productsList = [];
+    currentProducts = [];
+    availableProducts = [];
 
     renderProducts(list) {
         list.products.forEach(item => {
@@ -31,7 +33,21 @@ class CatalogService {
     }
 
     renderCatalog(list) {
+        this.currentProducts = list;
+        this.availableProducts = [];
         output.innerHTML = "";
+
+        if (inStockButton.checked) {
+            list.forEach(product => {
+                if (product.available == true) {
+                    this.availableProducts.push(product);
+                }
+            })
+            list = this.availableProducts;
+
+        }
+
+        list = sort.sortProducts(list, sortInput.value);
 
         list.forEach(product => {
             let renderedHtml = Mustache.render(catalogTemplate, product);
@@ -141,21 +157,38 @@ class CategoryService {
     renderCategoryOut() {
         catOutput.innerHTML = "";
 
+
+        let allProducts = document.createElement("button");
+        allProducts.className = "categoryButton-active";
+        allProducts.textContent = `All Products ${catalog.productsList.length}`
+        allProducts.addEventListener("click", () => {
+            this.activeCategory(allProducts)
+            catalog.renderCatalog(catalog.productsList)
+        })
+        catOutput.appendChild(allProducts);
+
         this.categoryList.forEach(category => {
-            if (category.productQuantity > 0) {
+            if (category.productQuantity >= 5) {
                 let renderedHtml = Mustache.render(categoryTemplate, category);
                 catOutput.insertAdjacentHTML("beforeend", renderedHtml);
+                document.getElementById(category.id).addEventListener("click", () => {
+                    this.activeCategory(document.getElementById(category.id));
+                    catalog.renderCatalog(catalog.getProductListById(category.productsId));
+                })
             }
         });
     };
 
-    getCategoryProductsId(categoryId) {
-        for (let i = 0; i < this.categoryList.length; i++) {
-            if (this.categoryList[i].id == categoryId) {
-                return this.categoryList[i].productsId;
-            }
+    activeCategory(button) {
+        let activeButton = document.querySelector(".categoryButton-active");
+
+        if (activeButton != null) {
+            activeButton.className = "categoryButton";
         }
+        button.className = "categoryButton-active";
     }
+
+
 
 }
 
@@ -194,7 +227,54 @@ class SearchService {
     }
 }
 
+class SortService {
 
+    sortProducts(products, sortType) {
+        let list = products.slice();
+        if (sortType == "default") {
+            return list;
+        }
+
+        for (let i = 0; i < list.length - 1; i++) {
+            for (let j = 0; j < list.length - 1 - i; j++) {
+
+                if (sortType == "priceLTH") {
+                    if (Number(list[j].price) > Number(list[j + 1].price)) {
+                        let temp = list[j];
+                        list[j] = list[j + 1];
+                        list[j + 1] = temp;
+                    }
+                }
+
+                if (sortType == "priceHTL") {
+                    if (Number(list[j].price) < Number(list[j + 1].price)) {
+                        let temp = list[j];
+                        list[j] = list[j + 1];
+                        list[j + 1] = temp;
+                    }
+                }
+
+                if (sortType == "titleAZ") {
+                    if (list[j].title.toLowerCase() > list[j + 1].title.toLowerCase()) {
+                        let temp = list[j];
+                        list[j] = list[j + 1];
+                        list[j + 1] = temp;
+                    }
+                }
+
+
+                if (sortType == "titleZA") {
+                    if (list[j].title.toLowerCase() < list[j + 1].title.toLowerCase()) {
+                        let temp = list[j];
+                        list[j] = list[j + 1];
+                        list[j + 1] = temp;
+                    }
+                }
+            }
+        }
+        return list;
+    }
+}
 
 
 
@@ -206,11 +286,16 @@ let searchTemplate = document.querySelector("#searchTemplate").innerHTML;
 let output = document.querySelector("#catalog");
 let catOutput = document.querySelector("#categoryOut");
 let searchInput = document.querySelector("#search");
-let searchOutput = document.querySelector("#searchOut")
+let searchOutput = document.querySelector("#searchOut");
+let sortInput = document.querySelector("#sortSelector");
+let gridButton = document.querySelector("#gridButton");
+let inStockButton = document.querySelector("#inStock");
+
 
 let catalog = new CatalogService;
 let category = new CategoryService;
 let search = new SearchService;
+let sort = new SortService;
 
 let showResult = document.createElement("button");
 showResult.className = "showResult";
@@ -219,7 +304,6 @@ showResult.className = "showResult";
 catalog.checkCatalog()
     .then(() => category.checkCategory());
 
-catOutput.addEventListener("change", () => catalog.renderCatalog(catalog.getProductListById(category.getCategoryProductsId(catOutput.value))))
 searchInput.addEventListener("input", () => search.showSearchProducts(search.findProducts(searchInput.value)))
 
 showResult.addEventListener("click", () => {
@@ -228,8 +312,28 @@ showResult.addEventListener("click", () => {
 });
 
 searchInput.addEventListener("keydown", function (event) {
-    if (event.key == "Enter" && search.findProducts.length>0) {
+    if (event.key == "Enter" && search.findedProducts.length > 0) {
         catalog.renderCatalog(search.findedProducts);
         searchOutput.innerHTML = "";
     }
 });
+
+sortInput.addEventListener("change", () => {
+    catalog.renderCatalog(catalog.currentProducts)
+})
+
+gridButton.addEventListener("click", function () {
+    if (output.className == "list") {
+        output.className = "";
+        gridButton.firstElementChild.src = "img/list.svg";
+    }
+    else {
+        output.className = "list";
+        gridButton.firstElementChild.src = "img/grid.svg";
+    }
+})
+
+inStockButton.addEventListener("click", function () {
+    catalog.renderCatalog(catalog.currentProducts);
+})
+

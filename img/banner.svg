@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#e8b985" stroke-width="1.3" viewBox="0 0 850 190" aria-hidden="true">
+            <defs>
+                <pattern id="wood" width="4" height="4" patternUnits="userSpaceOnUse">
+                    <path d="M1 0V4" stroke-width=".6"/>
+                </pattern>
+                <g id="tree" stroke-width=".8">
+                    <path d="M0 0V-75M0-37L-23-63M0-52L21-76M-12-51V-80M12-66L14-91M0-62L-8-88"/>
+                    <path d="M-10-39Q-39-40-29-59Q-42-72-24-80Q-25-94-12-95Q0-112 14-96Q31-97 27-78Q42-70 28-59Q34-40 7-42" stroke-dasharray="2 3"/>
+                </g>
+            </defs>
+            <g opacity=".42" stroke-width=".75">
+                <path d="M0 167H850M36 172H776M393 0V189M555 4V184M731 39V179M123 63H790M90 106H801M64 119L677 6M338 36L825 102M93 149L757 170M170 180L815 151"/>
+                <use href="#tree" transform="translate(100 165) scale(.85)"/>
+                <use href="#tree" transform="translate(785 164) scale(1.38)"/>
+                <use href="#tree" transform="translate(746 165) scale(.65)"/>
+            </g>
+            <path d="M135 106L555 28 755 81V94L555 47 135 115ZM555 28V47M135 111L555 39 755 88M152 115V159L555 165 731 158V89M555 47V165M393 65V162M386 66V162M404 65V162M167 111V159M172 110V158M208 105V159M237 103V160M265 97V160M309 90V161M345 83V161"/>
+            <path fill="url(#wood)" d="M397 79L465 69V163L397 162ZM670 88L721 98V159L670 161Z"/>
+            <path d="M467 163V65L555 53 723 92V158M476 163V65M512 59V163M585 60V164M615 67V162M643 74V161M667 80V160M70 160L555 166 805 155M555 166V173L160 165M555 173L741 163M393 65L252 63 180 95M252 63V84M265 62L400 40 481 42M390 104L155 131M396 115L158 137"/>
+            <g stroke-width=".8">
+                <path d="M260 158L270 135H315L324 158M265 145H320M316 146L334 130H359L364 158M329 144H362M493 162V142H548V163M482 135L485 152H500V163M535 163V152H550L554 137M580 161V142H625V161M598 142V122L605 111 610 122V142M178 161V119L310 98V161"/>
+                <use href="#tree" transform="translate(179 163) scale(.32)"/>
+                <use href="#tree" transform="translate(360 164) scale(.42)"/>
+            </g>
+        </svg>

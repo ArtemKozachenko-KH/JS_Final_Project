@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="352 -362 1200 1344" width="50" height="56">
+<title>DAEDALUS GROUP — coastal elevation</title>
+<defs>
+  <linearGradient id="foil" x1="0" y1="0" x2=".93" y2=".78">
+    <stop stop-color="#92522b"/><stop offset=".22" stop-color="#f4b96f"/><stop offset=".36" stop-color="#fff0c4"/><stop offset=".53" stop-color="#ce8742"/><stop offset=".71" stop-color="#955022"/><stop offset=".91" stop-color="#ffdc9a"/><stop offset="1" stop-color="#ab5a29"/>
+  </linearGradient>
+  <linearGradient id="pier" x1="0" y1="0" x2=".3" y2="1">
+    <stop stop-color="#fff1c7"/><stop offset=".31" stop-color="#efb368"/><stop offset=".82" stop-color="#a15a2d"/><stop offset="1" stop-color="#e5a45b"/>
+  </linearGradient>
+  <linearGradient id="roof" x1="0" y1="1" x2="1" y2="0">
+    <stop stop-color="#eeb66f"/><stop offset=".38" stop-color="#ab642d"/><stop offset=".8" stop-color="#ffe5a5"/><stop offset="1" stop-color="#ffcd87"/>
+  </linearGradient>
+  <radialGradient id="glow">
+    <stop stop-color="#ffefd1"/><stop offset=".13" stop-color="#ffd893" stop-opacity=".85"/><stop offset=".45" stop-color="#ffb354" stop-opacity=".2"/><stop offset="1" stop-color="#ff9937" stop-opacity="0"/>
+  </radialGradient>
+  <g id="spark">
+    <circle r="84" fill="url(#glow)"/>
+    <path d="M-86 0 -6 -3 0 -68 5 -3 90 0 5 3 0 74 -6 3Z" fill="#fff1cd"/>
+    <circle r="5" fill="white"/>
+  </g>
+  <clipPath id="bowl"><path d="M490 -153H915a453 453 0 0 1 0 906H490Z"/></clipPath>
+</defs>
+<g id="draft" fill="none" stroke="#dba262">
+  <path d="M393 -23A614 614 0 1 1 915 914" stroke-dasharray="14 13" stroke-width="3.5"/>
+  <path d="M385 -238H1040M490 -332V352M915 -334V-95M915 734V945M1330 300H1535M387 838H998" stroke-width="2" opacity=".7"/>
+</g>
+<g id="facade" clip-path="url(#bowl)">
+  <path fill="url(#roof)" d="M490 379 915 141V195L535 406V753H490Z"/>
+  <path fill="url(#pier)" d="M668 308 705 287V753H668ZM870 167 915 141V753H870Z"/>
+  <path fill="url(#roof)" d="M935 344 1181 478V753H1138V502L963 407V753H935Z"/>
+  <path fill="#fff0ba" d="M490 379 915 141V147L490 385ZM935 344 1181 478V484L935 350Z"/>
+</g>
+<g id="outer">
+  <path fill="url(#foil)" d="M490 323V-238H915a538 538 0 0 1 0 1076H490V753H915a453 453 0 0 0 0-906H575V275Z"/>
+  <path fill="#fff2c2" opacity=".65" d="M490-238H915A538 538 0 0 1 1453 300A533 533 0 0 0 920-233H495Z"/>
+  <path fill="#6d361c" opacity=".55" d="M490-238 575-153 490-224Z"/>
+  <path d="M575 275 797 151" stroke="#dfa765" stroke-width="3"/>
+</g>
+<use xlink:href="#spark" transform="translate(490 -238)"/>
+<use xlink:href="#spark" transform="translate(1375 21) scale(.84)"/>
+<use xlink:href="#spark" transform="translate(915 141) scale(.6)"/>
+<use xlink:href="#spark" transform="translate(490 753) scale(.62)"/>
+</svg>

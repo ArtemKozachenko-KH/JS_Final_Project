@@ -5,57 +5,129 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Document</title>
+    <title>Building Materials | DAEDALUS GROUP</title>
 
 </head>
 
 <body>
-    <div id="header">
-        <div id="searchBlock">
-            <input type="search" id="search" placeholder="Search...">
-            <div id = "searchOut"></div>
-            <template id ="searchTemplate">
-                <div class = "findedProduct">
-                    <img src = {{image}} alt ="{{title}}">
-                    <div>
-                        <h2>{{title}}</h2>
-                        <h1>{{price}}$</h1>
+    <div id="wrapper">
+
+        <header id="header">
+            <a href="home.html" class="logo">
+                <img src="img/logo.svg" alt="">
+                <span>DAEDALUS GROUP</span>
+            </a>
+
+            <nav>
+                <a href="home.html">Home</a>
+                <a href="projects.html">Projects</a>
+                <a href="services.html">Services</a>
+                <a href="index.html" class="active">Shop</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div id="icons">
+                <a href="cart.html"><img src="img/cart.svg" alt="Cart"></a>
+                <a href="account.html"><img src="img/account.svg" alt="Account"></a>
+            </div>
+        </header>
+
+        <div id="body">
+            <div id="banner">
+                <h1>Building Materials</h1>
+                <img src="img/banner.svg" alt="">
+            </div>
+
+            <div id="shop">
+                <aside id="category">
+                    <div id="categoryOut"></div>
+
+                    <template id="categoryTemplate">
+                        <button class="categoryButton" id="{{id}}">
+                            <span>{{title}}</span>
+                            <span>{{productQuantity}}</span>
+                        </button>
+                    </template>
+                </aside>
+
+                <div id="products">
+                    <div id="toolbar">
+                        <div id="searchBlock">
+                            <input type="search" id="search" placeholder="Search materials">
+                            <div id="searchOut"></div>
+
+                            <template id="searchTemplate">
+                                <div class="findedProduct">
+                                    <img src="{{image}}" alt="{{title}}">
+                                    <h3>{{title}}</h3>
+                                    <strong>£{{price}}</strong>
+                                </div>
+                            </template>
+                        </div>
+
+                        <select id="sortSelector">
+                            <option value="default">Sort by: Default</option>
+                            <option value="priceLTH">Price: Low to High</option>
+                            <option value="priceHTL">Price: High to Low</option>
+                            <option value="titleAZ">Name: A-Z</option>
+                            <option value="titleZA">Name: Z-A</option>
+                        </select>
+
+                        <label><input type="checkbox" id="inStock"> In stock only</label>
+
+                        <button id="gridButton" type="button">
+                            <img src="img/list.svg" alt="List view">
+                        </button>
                     </div>
-                </div>
-            </template>
-        </div>
-    </div>
 
-    <aside id="category">
-        <select id="categoryOut">
-        </select>
-        <template id="categoryTemplate">
-            <option value="{{id}}">{{title}} {{productQuantity}}</option>
-        </template>
-    </aside>
+                    <div id="catalog"></div>
 
-    <div id="catalog">
-        <template id="catalogTemplate">
-            <div class="product">
-                <div class="product-image">
-                    <img src={{image}} alt="{{title}}">
-                    <span class="favorite">♡</span>
-                </div>
+                    <template id="catalogTemplate">
+                        <div class="product">
+                            <div class="product-image">
+                                <img src="{{image}}" alt="{{title}}">
+                                <button class="favorite">♡</button>
+                            </div>
 
-                <div class="product-text">
-                    <h3 class="name">{{title}}</h3>
-                    <p class="rate">★★★★★</p>
-
-                    <span class="new-price">
-                        <h2>{{price}}$<span style="font-size:14px">/шт</span></h2>
-                    </span>
-
+                            <div class="product-text">
+                                <h3 class="name">{{title}}</h3>
+                                <div class="purchase">
+                                    <strong class="new-price">£{{price}}</strong>
+                                    <button class="addToCart">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
                 </div>
             </div>
-        </template>
+        </div>
 
+        <footer id="footer">
+            <div class="footer-col">
+                <a href="home.html" class="logo">
+                    <img src="img/logo.svg" alt="">
+                    <span>DAEDALUS GROUP</span>
+                </a>
+                <p>Residential construction and building materials</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Company</h3>
+                <a href="projects.html">Projects</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Shop</h3>
+                <a href="index.html">Building Materials</a>
+                <a href="cart.html">Cart</a>
+                <a href="account.html">My Account</a>
+            </div>
+
+            <p class="footer-bottom">© 2026 DAEDALUS GROUP. All rights reserved.</p>
+        </footer>
     </div>
-
 
     <script src="mustache.min.js"></script>
     <script src="scripts.js"></script>
