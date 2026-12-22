@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Cart | DAEDALUS GROUP</title>
+
+</head>
+
+<body>
+    <div id="wrapper">
+
+        <header id="header">
+            <a href="home.html" class="logo">
+                <img src="img/logo.svg" alt="">
+                <span>DAEDALUS GROUP</span>
+            </a>
+
+            <nav>
+                <a href="home.html">Home</a>
+                <a href="projects.html">Projects</a>
+                <a href="services.html">Services</a>
+                <a href="index.html">Shop</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div id="icons">
+                <a href="cart.html"><img src="img/cart.svg" alt="Cart"></a>
+                <a href="account.html"><img src="img/account.svg" alt="Account"></a>
+            </div>
+        </header>
+
+        <div id="body" class="cart-page">
+
+            <div id="cartBanner">
+                <div class="banner-text">
+                    <p>BUILDING MATERIALS</p>
+                    <h1>Your Shopping Cart</h1>
+                </div>
+            </div>
+
+            <div id="cartBlock">
+
+                <div id="cartContent">
+
+                    <h2>Shopping Cart <span id="cartCount">(0)</span></h2>
+
+                    <div id="cartTableHeader">
+                        <span>Product</span>
+                        <span>Price</span>
+                        <span>Quantity</span>
+                        <span>Total</span>
+                        <span></span>
+                    </div>
+
+                    <div id="cartOut">
+                        <p class="emptyCart">Your cart is empty.</p>
+                    </div>
+
+                    <div class="cartActions">
+                        <a href="index.html" class="continueShopping">
+                            ← Continue Shopping
+                        </a>
+
+                        <button type="button" id="clearCart">
+                            Clear Cart
+                        </button>
+                    </div>
+
+                </div>
+
+                <div id="orderSummary">
+
+                    <h2>Order Summary</h2>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="cartSubtotal">£0.00</span>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Delivery</span>
+                        <span>Calculated at checkout</span>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>Estimated Total</span>
+                        <strong id="cartTotal">£0.00</strong>
+                    </div>
+
+                    <button type="button" id="checkoutButton">
+                        Proceed to Checkout →
+                    </button>
+
+                </div>
+
+            </div>
+
+            <template id="cartTemplate">
+
+                <div class="cart-item">
+
+                    <div class="cart-product">
+                        <img src="{{image}}" alt="{{title}}">
+                        <h3>{{title}}</h3>
+                    </div>
+
+                    <div class="cart-price">
+                        £{{price}}
+                    </div>
+
+                    <div class="cart-quantity">
+                        <button type="button" class="decreaseQuantity">−</button>
+                        <span class="quantity">{{quantity}}</span>
+                        <button type="button" class="increaseQuantity">+</button>
+                    </div>
+
+                    <div class="cart-item-total">
+                        £{{total}}
+                    </div>
+
+                    <button type="button" class="removeFromCart">
+                        ×
+                    </button>
+
+                </div>
+
+            </template>
+
+        </div>
+
+        <footer id="footer">
+            <div class="footer-col">
+                <a href="home.html" class="logo">
+                    <img src="img/logo.svg" alt="">
+                    <span>DAEDALUS GROUP</span>
+                </a>
+                <p>Residential construction and building materials</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Company</h3>
+                <a href="projects.html">Projects</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Shop</h3>
+                <a href="index.html">Building Materials</a>
+                <a href="cart.html">Cart</a>
+                <a href="account.html">My Account</a>
+            </div>
+
+            <p class="footer-bottom">© 2026 DAEDALUS GROUP. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="mustache.min.js"></script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

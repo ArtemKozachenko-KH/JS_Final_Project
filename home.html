@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Building Materials | DAEDALUS GROUP</title>
+    <title>Home | DAEDALUS GROUP</title>
 
 </head>
 
@@ -19,7 +19,7 @@
             </a>
 
             <nav>
-                <a href="home.html" class="active">Home</a>
+                <a href="home.html">Home</a>
                 <a href="projects.html">Projects</a>
                 <a href="services.html">Services</a>
                 <a href="index.html">Shop</a>
@@ -28,13 +28,57 @@
 
             <div id="icons">
                 <a href="cart.html"><img src="img/cart.svg" alt="Cart"></a>
-                <a href="account.html"><img src="img/account.svg" alt="Account"></a>
+                <a class = "account" href="account.html"><img src="img/account.svg" alt="Account"></a>
             </div>
         </header>
 
-        <div id="body">
-            
+        <div id="body" class="home-page">
+
+    <section id="homeHero">
+
+        <video id="homeVideo" autoplay muted loop playsinline>
+            <source src="video/home_banner.mp4" type="video/mp4">
+        </video>
+
+        <div id="heroText">
+            <h1>Built around<br>your vision.</h1>
+
+            <p>Residential construction and quality building materials.</p>
+
+            <div class="heroButtons">
+                <a href="projects.html" class="heroButton">
+                    Explore Projects
+                </a>
+
+                <a href="index.html" class="heroButtonOutline">
+                    Shop Materials
+                </a>
+            </div>
         </div>
+
+    </section>
+
+    <section id="homeServices">
+
+
+        <a href="services.html" class="homeService">
+            <img src="img/home-construction.png" alt="Residential Construction">
+            <h2>Residential Construction</h2>
+        </a>
+
+        <a href="index.html" class="homeService">
+            <img src="img/home-materials.png" alt="Building Materials">
+            <h2>Building Materials</h2>
+        </a>
+
+        <a href="projects.html" class="homeService">
+            <img src="img/home-planning.png" alt="Project Planning">
+            <h2>Project Planning</h2>
+        </a>
+
+    </section>
+
+</div>
 
         <footer id="footer">
             <div class="footer-col">
@@ -56,15 +100,14 @@
                 <h3>Shop</h3>
                 <a href="index.html">Building Materials</a>
                 <a href="cart.html">Cart</a>
-                <a href="account.html">My Account</a>
+                <a class = "account" href="account.html">My Account</a>
             </div>
 
             <p class="footer-bottom">© 2026 DAEDALUS GROUP. All rights reserved.</p>
         </footer>
     </div>
 
-    <script src="mustache.min.js"></script>
-    <script src="scripts.js"></script>
+    <script src="auth.js"></script>
 </body>
 
 </html>

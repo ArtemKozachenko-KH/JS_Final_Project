@@ -28,7 +28,7 @@
 
             <div id="icons">
                 <a href="cart.html"><img src="img/cart.svg" alt="Cart"></a>
-                <a href="account.html"><img src="img/account.svg" alt="Account"></a>
+                <a class="account" href="account.html"><img src="img/account.svg" alt="Account"></a>
             </div>
         </header>
 
@@ -93,6 +93,7 @@
                                 <h3 class="name">{{title}}</h3>
                                 <div class="purchase">
                                     <strong class="new-price">£{{price}}</strong>
+                                    <input type="number" class="productQuantity" min="1" step="1" value="1">
                                     <button class="addToCart">+</button>
                                 </div>
                             </div>
@@ -122,7 +123,7 @@
                 <h3>Shop</h3>
                 <a href="index.html">Building Materials</a>
                 <a href="cart.html">Cart</a>
-                <a href="account.html">My Account</a>
+                <a class="account" href="account.html">My Account</a>
             </div>
 
             <p class="footer-bottom">© 2026 DAEDALUS GROUP. All rights reserved.</p>
@@ -130,6 +131,7 @@
     </div>
 
     <script src="mustache.min.js"></script>
+    <script src="auth.js"></script>
     <script src="scripts.js"></script>
 </body>
 

@@ -48,10 +48,53 @@ class CatalogService {
         }
 
         list = sort.sortProducts(list, sortInput.value);
-
+        let currentUser = auth.checkUser();
         list.forEach(product => {
             let renderedHtml = Mustache.render(catalogTemplate, product);
             output.insertAdjacentHTML("beforeend", renderedHtml);
+
+            let favoriteButton = output.lastElementChild.querySelector(".favorite");
+            if (this.checkFavorite(currentUser, product.id)) {
+                favoriteButton.textContent = "♥";
+                favoriteButton.style.color = "red";
+            }
+            favoriteButton.addEventListener("click", function () {
+                let user = auth.checkUser();
+                if (user == null) {
+                    window.location.href = "login.html";
+                }
+                else if (user.userRole == "client") {
+                    let client = new Client(user.name, user.email, user.password, user.phone)
+                    client.userId = user.userId;
+                    client.favorite = user.favorite;
+
+                    if (client.addFavorite(product.id) == true) {
+                        favoriteButton.textContent = "♥";
+                        favoriteButton.style.color = "red";
+                    }
+                    else {
+                        favoriteButton.textContent = "♡";
+                        favoriteButton.style.color = "black";
+                    }
+                }
+            })
+
+
+
+            let cartButton = output.lastElementChild.querySelector(".addToCart");
+            let quantityInput = output.lastElementChild.querySelector(".productQuantity");
+            cartButton.addEventListener("click", function () {
+                let user = auth.checkUser();
+                if (user == null) {
+                    window.location.href = "login.html";
+                }
+                else if (user.userRole == "client") {
+                    let quantity = Number(quantityInput.value);
+                    if (quantity > 0 && quantityInput.checkValidity()) {
+                        cart.addProductToCart(product.id, quantity);
+                    }
+                }
+            })
             output.lastElementChild.lastElementChild.appendChild(this.checkAvailable(product));
         });
     };
@@ -101,7 +144,16 @@ class CatalogService {
         return catProductsList;
     }
 
-
+    checkFavorite(user, productId) {
+        if (user != null && user.userRole == "client") {
+            for (let i = 0; i < user.favorite.length; i++) {
+                if (user.favorite[i] == productId) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 }
 
 
@@ -277,8 +329,6 @@ class SortService {
 }
 
 
-
-
 let catalogTemplate = document.querySelector("#catalogTemplate").innerHTML;
 let categoryTemplate = document.querySelector("#categoryTemplate").innerHTML;
 let searchTemplate = document.querySelector("#searchTemplate").innerHTML;
@@ -290,7 +340,6 @@ let searchOutput = document.querySelector("#searchOut");
 let sortInput = document.querySelector("#sortSelector");
 let gridButton = document.querySelector("#gridButton");
 let inStockButton = document.querySelector("#inStock");
-
 
 let catalog = new CatalogService;
 let category = new CategoryService;
@@ -336,4 +385,5 @@ gridButton.addEventListener("click", function () {
 inStockButton.addEventListener("click", function () {
     catalog.renderCatalog(catalog.currentProducts);
 })
+
 

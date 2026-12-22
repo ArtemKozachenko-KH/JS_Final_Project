@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Authorize | DAEDALUS GROUP</title>
+
+</head>
+
+<body>
+    <div id="wrapper">
+
+        <header id="header">
+            <a href="home.html" class="logo">
+                <img src="img/logo.svg" alt="">
+                <span>DAEDALUS GROUP</span>
+            </a>
+
+            <nav>
+                <a href="home.html">Home</a>
+                <a href="projects.html">Projects</a>
+                <a href="services.html">Services</a>
+                <a href="index.html">Shop</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div id="icons">
+                <a href="cart.html"><img src="img/cart.svg" alt="Cart"></a>
+                <a class = "account" href="account.html"><img src="img/account.svg" alt="Account"></a>
+            </div>
+        </header>
+
+        <div id="body" class="auth-page">
+
+            <div id="authBlock">
+
+                <input type="radio" name="authMode" id="loginTab" checked>
+                <input type="radio" name="authMode" id="registrationTab">
+
+                <div class="auth-tabs">
+                    <label for="loginTab">Sign In</label>
+                    <label for="registrationTab">Create Account</label>
+                </div>
+
+
+                <form id="loginForm" class="auth-form">
+
+                    <h2>Welcome Back</h2>
+
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail"  name = "email" pattern="^[a-zA-Z._\-]{3,}@[a-zA-Z]{3,}\.[a-zA-Z]{2,}$" required>
+
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword"  name = "password" pattern="^[a-zA-Z0-9]{8,}$" required>
+
+                    <button type="submit" class="auth-button">Sign In</button>
+                    <span class="hint" id="loginHint">Incorrect Email or Password</span>
+
+                </form>
+
+
+                <form id="registrationForm" class="auth-form">
+
+                    <h2>Create Your Account</h2>
+
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" name = "fullName" pattern="^[a-zA-Z ]{2,20}$" required>
+
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" name = "email" pattern="^[a-zA-Z._\-]{3,}@[a-zA-Z]{3,}\.[a-zA-Z]{2,}$" required>
+
+                    <label for="regPhone">Phone Number</label>
+                    <input type="tel" id="regPhone" name = "phone" pattern="^\+380[0-9]{9}$" placeholder="+380 XXX XX XX XX" required>
+
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" name = "password" pattern="^[a-zA-Z0-9]{8,}$" required>
+
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name = "confirmPassword" required>
+
+                    <button type="submit" class="auth-button">Create Account</button>
+                    <span class="hint" id="regHint">An account with this email already exists.</span>
+                </form>
+
+            </div>
+
+        </div>
+
+        <footer id="footer">
+            <div class="footer-col">
+                <a href="home.html" class="logo">
+                    <img src="img/logo.svg" alt="">
+                    <span>DAEDALUS GROUP</span>
+                </a>
+                <p>Residential construction and building materials</p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Company</h3>
+                <a href="projects.html">Projects</a>
+                <a href="services.html">Services</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <div class="footer-col">
+                <h3>Shop</h3>
+                <a href="index.html">Building Materials</a>
+                <a href="cart.html">Cart</a>
+                <a class = "account" href="account.html">My Account</a>
+            </div>
+
+            <p class="footer-bottom">© 2026 DAEDALUS GROUP. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>
