@@ -10,61 +10,160 @@
 </head>
 
 <body>
-    <div id="wrapper">
+    <div id="adminPanel">
 
-        <header id="header">
+        <input type="radio" name="adminMode" id="productsTab" checked>
+        <input type="radio" name="adminMode" id="adminOrdersTab">
+        <input type="radio" name="adminMode" id="clientsTab">
+
+        <aside id="adminSidebar">
+
             <a href="home.html" class="logo">
                 <img src="img/logo.svg" alt="">
                 <span>DAEDALUS GROUP</span>
             </a>
 
-            <nav>
-                <a href="home.html">Home</a>
-                <a href="projects.html">Projects</a>
-                <a href="services.html">Services</a>
-                <a href="index.html">Shop</a>
-                <a href="contact.html">Contact</a>
-            </nav>
-
-            <div id="icons">
-                <a href="cart.html"><img src="img/cart.svg" alt="Cart"></a>
-                <a href="account.html"><img src="img/account.svg" alt="Account"></a>
-            </div>
-        </header>
-
-        <div id="body">
-
-        </div>
-
-        <footer id="footer">
-            <div class="footer-col">
-                <a href="home.html" class="logo">
-                    <img src="img/logo.svg" alt="">
-                    <span>DAEDALUS GROUP</span>
-                </a>
-                <p>Residential construction and building materials</p>
+            <div class="adminInfo">
+                <p>Administration</p>
+                <h3>Welcome, Manager</h3>
             </div>
 
-            <div class="footer-col">
-                <h3>Company</h3>
-                <a href="projects.html">Projects</a>
-                <a href="services.html">Services</a>
-                <a href="contact.html">Contact</a>
+            <div class="adminMenu">
+                <label for="productsTab">Products</label>
+                <label for="adminOrdersTab">Orders</label>
+                <label for="clientsTab">Customers</label>
             </div>
 
-            <div class="footer-col">
-                <h3>Shop</h3>
-                <a href="index.html">Building Materials</a>
-                <a href="cart.html">Cart</a>
-                <a href="account.html">My Account</a>
+            <div class="adminBottom">
+                <a href="home.html">View Website ↗</a>
+                <button type="button" id="adminExit">Sign Out</button>
             </div>
 
-            <p class="footer-bottom">© 2026 DAEDALUS GROUP. All rights reserved.</p>
-        </footer>
+        </aside>
+
+        <main id="adminContent">
+
+            <section id="adminProducts">
+
+                <div class="adminHeading">
+                    <h1>Products</h1>
+                    <button type="button" id="addProductButton">
+                        + Add Product
+                    </button>
+                </div>
+
+                <div class="adminToolbar">
+                    <input type="search" id="adminProductSearch" placeholder="Search products...">
+                </div>
+
+                <div class="adminTable">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Product Name</th>
+                                <th>Price (£)</th>
+                                <th>In Stock</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminProductsOut"></tbody>
+                    </table>
+                </div>
+
+                <template id="adminProductTemplate">
+                    <tr data-id="{{id}}">
+                        <td>
+                            <img class="adminProductImage" src="{{image}}" alt="{{title}}">
+                        </td>
+
+                        <td>
+                            <input type="text" class="adminProductName" value="{{title}}" readonly required>
+                        </td>
+
+                        <td>
+                            <input type="number" class="adminProductPrice" value="{{price}}" min="0" step="0.01"
+                                readonly required>
+                        </td>
+
+                        <td>
+                            <input type="checkbox" class="adminAvailable" {{#available}}checked{{/available}} disabled>
+                        </td>
+
+                        <td>
+                            <div class="adminActions">
+                                <button type="button" class="adminEdit">Edit</button>
+                                <button type="button" class="adminDelete">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                </template>
+
+            </section>
+
+            <section id="adminOrders">
+
+                <div class="adminHeading">
+                    <h1>Orders</h1>
+                </div>
+
+                <div class="adminToolbar">
+                    <input type="search" id="adminOrderSearch" placeholder="Search orders...">
+                </div>
+
+                <div class="adminTable">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminOrdersOut"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <section id="adminClients">
+
+                <div class="adminHeading">
+                    <h1>Customers</h1>
+                </div>
+
+                <div class="adminToolbar">
+                    <input type="search" id="adminClientSearch" placeholder="Search customers...">
+                </div>
+
+                <div class="adminTable">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer ID</th>
+                                <th>Full Name</th>
+                                <th>Email Address</th>
+                                <th>Phone Number</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="adminClientsOut"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
     </div>
 
     <script src="mustache.min.js"></script>
-    <script src="scripts.js"></script>
     <script src="auth.js"></script>
 </body>
 

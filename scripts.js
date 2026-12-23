@@ -93,6 +93,7 @@ class CatalogService {
                     if (quantity > 0 && quantityInput.checkValidity()) {
                         cart.addProductToCart(product.id, quantity);
                     }
+                    cartButton.textContent = "✓";
                 }
             })
             output.lastElementChild.lastElementChild.appendChild(this.checkAvailable(product));

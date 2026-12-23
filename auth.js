@@ -114,19 +114,28 @@ class Admin extends User {
         super(name, email, password);
     }
 
+
+    showProduct(){
+        return;
+    }
+
     addProduct() {
         return;
     }
 
-    deleteProduct() {
+    deleteProduct(productId) {
         return;
     }
 
-    changeProduct() {
+    changeProduct(productId) {
         return;
     }
 
-    checkClients() {
+    searchProduct(productValue){
+        return;
+    }
+
+    showClients() {
         return;
     }
 
@@ -134,7 +143,7 @@ class Admin extends User {
         return;
     }
 
-    checkOrders() {
+    showOrders() {
         return;
     }
 
@@ -271,10 +280,12 @@ class CartItem {
 
 class Cart {
     cartItems = [];
-
-    constructor(){
+    orderItems = [];
+    orderTotal =0;
+    
+    constructor() {
         let user = auth.checkUser();
-        if (user!=null && user.cart!=null){
+        if (user != null && user.cart != null) {
             this.cartItems = user.cart;
         }
     }
@@ -313,11 +324,178 @@ class Cart {
         }
     }
 
+    showCart() {
+        let cartTemplate = document.querySelector("#cartTemplate").innerHTML;
+        let cartOut = document.querySelector("#cartOut");
+        let cartTotal = document.querySelector("#cartTotal");
+        let cartSubTotal = document.querySelector("#cartSubtotal");
+        let total = 0;
+        let delivery = 20;
+        this.orderItems = [];
 
+        document.querySelector("#cartCount").textContent = this.cartItems.length;
+
+        let products = JSON.parse(localStorage.getItem("products"));
+        cartOut.innerHTML = "";
+        this.cartItems.forEach(item => {
+            products.forEach(product => {
+
+                if (item.productId == product.id) {
+                    let cartProduct = {
+                        image: product.image,
+                        title: product.title,
+                        price: product.price,
+                        quantity: item.productQuantity,
+                        total: product.price * item.productQuantity
+                    };
+                    cartProduct.productId=product.id;
+                    this.orderItems.push(cartProduct);
+                    let renderedHtml = Mustache.render(cartTemplate, cartProduct);
+                    cartOut.insertAdjacentHTML("beforeend", renderedHtml);
+
+                    let cartDecButton = cartOut.lastElementChild.querySelector(".decreaseQuantity");
+                    let cartIncButton = cartOut.lastElementChild.querySelector(".increaseQuantity");
+                    let cartRemoveButton = cartOut.lastElementChild.querySelector(".removeFromCart");
+                    total += cartProduct.total;
+
+                    this.orderTotal = total+delivery;
+                    cartSubTotal.textContent = "£" + total.toFixed(2);
+                    cartTotal.textContent = "£" + this.orderTotal.toFixed(2);
+                    cartDecButton.addEventListener("click", () => {
+                        if (item.productQuantity > 1) {
+                            this.addProductToCart(product.id, -1);
+                            this.showCart();
+                        }
+                    });
+
+                    cartIncButton.addEventListener("click", () => {
+                        this.addProductToCart(product.id, 1);
+                        this.showCart();
+                    });
+
+                    cartRemoveButton.addEventListener("click", () => {
+                        this.removeProductFromCart(product.id);
+                        this.showCart();
+                    });
+                }
+            })
+        });
+    }
+
+    clearCart() {
+        this.cartItems = [];
+        this.saveCart();
+        this.showCart();
+    }
+
+    makeOrder() {
+        let orderButton = document.querySelector("#checkoutButton");
+        let checkoutDiv = document.querySelector("#checkoutModal");
+        let checkoutForm = document.querySelector("#checkoutForm");
+
+        orderButton.addEventListener("click", () => {
+            if (this.cartItems.length > 0) {
+                checkoutDiv.style.display = "flex";
+                document.querySelector("#checkoutTotal").textContent = document.querySelector("#cartTotal").textContent;
+            }
+        });
+        document.querySelector("#closeCheckout").addEventListener("click", () => {
+            checkoutDiv.style.display = "none";
+        })
+
+        checkoutForm.addEventListener("submit", (e)=> {
+            e.preventDefault();
+            let user = auth.checkUser();
+            let order = new Order(user.userId, this.orderItems, this.orderTotal.toFixed(2), checkoutForm.address.value, checkoutForm.comment.value);
+
+            orderService.addOrder(order);
+            this.clearCart();
+            window.location.href = "account.html";
+        })
+    }
+
+
+}
+
+class Order {
+    orderId;
+    userId;
+    items;
+    total;
+    address;
+    comment;
+    date;
+    status = "Pending";
+
+    constructor(userId, items, total, address, comment) {
+        this.userId = userId;
+        this.items = items;
+        this.total = total;
+        this.address = address;
+        this.comment = comment;
+    }
+}
+
+class OrderService {
+    allOrders = [];
+
+    constructor() {
+        let orders = JSON.parse(localStorage.getItem("orders"));
+        if (orders != null) {
+            this.allOrders = orders;
+        }
+    }
+    addOrder(order) {
+        order.orderId = this.allOrders.length+1;
+        order.date = new Date().toLocaleDateString();
+        this.allOrders.push(order);
+        this.saveOrder();
+    };
+
+    saveOrder() {
+        localStorage.setItem("orders", JSON.stringify(this.allOrders));
+    }
+
+    showUserOrder(userId) {
+        let orderTemplate = document.querySelector("#orderTemplate").innerHTML;
+        let recentOrders = document.querySelector("#recentOrdersOut");
+        let myOrders = document.querySelector("#ordersOut");
+        let counter = 0;
+        recentOrders.innerHTML = "";
+        myOrders.innerHTML = "";
+        for (let i = this.allOrders.length - 1; i >= 0; i--) {
+            let order = this.allOrders[i];
+
+            if (order.userId == userId) {
+                let renderedHtml = Mustache.render(orderTemplate, order);
+                myOrders.insertAdjacentHTML("beforeend", renderedHtml);
+                if (counter < 3) {
+                    recentOrders.insertAdjacentHTML("beforeend", renderedHtml);
+                    counter++;
+                }
+            }
+        }
+    }
+
+    showAllOrder() {
+        return;
+    }
+
+    changeStatus(orderId, status) {
+        this.allOrders.forEach(order => {
+            if (order.orderId == orderId) {
+                order.status = status;
+                this.saveOrder();
+                return;
+            }
+        })
+    }
 }
 
 let auth = new AuthService;
 let cart = new Cart;
+let orderService = new OrderService;
+
 let loginForm = document.querySelector("#loginForm");
 let regForm = document.querySelector("#registrationForm");
 let profileForm = document.querySelector("#profileForm");
@@ -370,7 +548,12 @@ if (profileForm != null) {
 
         document.querySelector("#editProfile").addEventListener("click", () => client.editProfile());
         document.querySelector("#favoritesTab").addEventListener("change", () => client.showFavorites());
+        orderService.showUserOrder(user.userId);
     }
+}
 
-
+if (document.querySelector("#cartOut") != null) {
+    cart.showCart();
+    cart.makeOrder();
+    document.querySelector("#clearCart").addEventListener("click", () => cart.clearCart());
 }

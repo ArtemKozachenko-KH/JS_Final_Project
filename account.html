@@ -101,6 +101,39 @@
 
                 </div>
 
+                <template id="orderTemplate">
+                    <div class="order-item">
+
+                        <h3>Order #{{orderId}}</h3>
+                        <p>{{date}}</p>
+                        <span class="order-status">{{status}}</span>
+                        <strong>£{{total}}</strong>
+
+                        <details class="order-details">
+
+                            <summary>View Order Details</summary>
+
+                            {{#items}}
+                            <div class="order-product">
+                                <img src="{{image}}" alt="{{title}}">
+
+                                <div>
+                                    <h4>{{title}}</h4>
+                                    <p>Quantity: {{quantity}}</p>
+                                    <p>Unit price: £{{price}}</p>
+                                    <strong>Total: £{{total}}</strong>
+                                </div>
+                            </div>
+                            {{/items}}
+
+                            <p>Delivery Address: {{address}}</p>
+                            <p>Order Notes: {{comment}}</p>
+
+                        </details>
+
+                    </div>
+                </template>
+
                 <div id="ordersBlock">
                     <h2>My Orders</h2>
 
