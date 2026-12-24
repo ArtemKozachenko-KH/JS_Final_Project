@@ -88,7 +88,7 @@
                         </td>
 
                         <td>
-                            <input type="checkbox" class="adminAvailable" {{#available}}checked{{/available}} disabled>
+                            <input type="checkbox" class="adminAvailable" disabled>
                         </td>
 
                         <td>
@@ -125,6 +125,36 @@
                             </tr>
                         </thead>
 
+                        <template id="adminOrderTemplate">
+                            <tr>
+                                <td>#{{orderId}}</td>
+                                <td>{{customerName}}</td>
+                                <td>{{date}}</td>
+                                <td>£{{total}}</td>
+                                <td>
+                                    <select class="adminOrderStatus">
+                                        <option>Pending</option>
+                                        <option>Processing</option>
+                                        <option>Completed</option>
+                                        <option>Cancelled</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <details>
+                                        <summary>View Order</summary>
+
+                                        <p>Address: {{address}}</p>
+                                        <p>Comment: {{comment}}</p>
+
+                                        {{#items}}
+                                        <p>{{title}} × {{quantity}}</p>
+                                        {{/items}}
+
+                                    </details>
+                                </td>
+                            </tr>
+                        </template>
+
                         <tbody id="adminOrdersOut"></tbody>
                     </table>
                 </div>
@@ -153,6 +183,18 @@
                             </tr>
                         </thead>
 
+                        <template id="adminClientTemplate">
+                            <tr>
+                                <td>{{userId}}</td>
+                                <td>{{name}}</td>
+                                <td>{{email}}</td>
+                                <td>{{phone}}</td>
+                                <td>
+                                    <button type="button" class="adminDelete">Delete</button>
+                                </td>
+                            </tr>
+                        </template>
+
                         <tbody id="adminClientsOut"></tbody>
                     </table>
                 </div>
@@ -163,6 +205,7 @@
 
     </div>
 
+    <script src="scripts.js"></script>
     <script src="mustache.min.js"></script>
     <script src="auth.js"></script>
 </body>

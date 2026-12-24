@@ -115,41 +115,205 @@ class Admin extends User {
     }
 
 
-    showProduct(){
-        return;
+    showProduct(products) {
+        if (products == null) {
+            products = JSON.parse(localStorage.getItem("products"));
+        }
+        let adminTemplate = document.querySelector("#adminProductTemplate").innerHTML;
+        let adminOut = document.querySelector("#adminProductsOut");
+        adminOut.innerHTML = "";
+        if (products == null) {
+            return;
+        }
+
+        products.forEach(product => {
+            let renderedHtml = Mustache.render(adminTemplate, product);
+            adminOut.insertAdjacentHTML("beforeend", renderedHtml);
+
+            let adminEdit = adminOut.lastElementChild.querySelector(".adminEdit");
+            let adminDelete = adminOut.lastElementChild.querySelector(".adminDelete");
+            let row = adminOut.lastElementChild;
+            adminOut.lastElementChild.querySelector(".adminAvailable").checked = product.available;
+
+            adminEdit.addEventListener("click", () => {
+                if (confirm("Are you sure you want Edit this product?")) {
+                    this.changeProduct(product.id, row);
+                };
+            })
+
+            adminDelete.addEventListener("click", () => {
+                if (confirm("Are you sure you want Delete this product?")) {
+                    this.deleteProduct(product.id);
+                };
+            })
+
+        });
+
     }
 
+
     addProduct() {
-        return;
+        let productId = JSON.parse(localStorage.getItem("products")).length + 1;
+        let template = document.querySelector("#adminProductTemplate").innerHTML;
+        let out = document.querySelector("#adminProductsOut");
+
+        let product = { id: productId, title: "", price: "", image: "https://placehold.co/400x400/eeeeee/777777.png?text=No+Image+Available", available: false };
+        let renderedHtml = Mustache.render(template, product);
+        out.insertAdjacentHTML("afterbegin", renderedHtml);
+        let row = out.firstElementChild;
+        this.changeProduct(productId, row);
+
+        let saveButton = row.querySelector(".adminEdit");
+        let cancelButton = row.querySelector(".adminDelete");
+
+        cancelButton.textContent = "Cancel";
+        cancelButton.addEventListener("click", () => this.showProduct());
+        saveButton.addEventListener("click", () => {
+            this.changeProduct(productId, row);
+            if (row.querySelector(".adminProductName").readOnly == true) {
+                this.showProduct();
+            }
+        })
+    }
+
+    changeProduct(productId, row) {
+        let name = row.querySelector(".adminProductName");
+        let price = row.querySelector(".adminProductPrice");
+        let available = row.querySelector(".adminAvailable");
+        let editButton = row.querySelector(".adminEdit");
+
+        if (name.readOnly == true) {
+            name.readOnly = false;
+            price.readOnly = false;
+            available.disabled = false;
+            editButton.textContent = "Save changes"
+        }
+        else {
+            if (name.checkValidity() == false || price.checkValidity() == false) {
+                return;
+            }
+            name.readOnly = true;
+            price.readOnly = true;
+            available.disabled = true;
+            editButton.textContent = "Edit"
+            this.saveProduct(productId, name.value, Number(price.value), available.checked);
+        }
+    }
+
+    saveProduct(productId, name, price, available) {
+        let products = JSON.parse(localStorage.getItem("products"));
+
+        for (let i = 0; i < products.length; i++) {
+            if (products[i].id == productId) {
+                products[i].title = name;
+                products[i].price = price;
+                products[i].available = available;
+                localStorage.setItem("products", JSON.stringify(products));
+                return;
+            }
+        }
+        let product = { id: productId, title: name, price: price, image: "https://placehold.co/400x400/eeeeee/777777.png?text=No+Image+Available", available: available };
+        products.push(product);
+        localStorage.setItem("products", JSON.stringify(products));
     }
 
     deleteProduct(productId) {
-        return;
+        let products = JSON.parse(localStorage.getItem("products"));
+
+        for (let i = 0; i < products.length; i++) {
+            if (products[i].id == productId) {
+                products.splice(i, 1);
+                localStorage.setItem("products", JSON.stringify(products));
+                this.showProduct();
+                return;
+            }
+        }
     }
 
-    changeProduct(productId) {
-        return;
+    searchProduct(productValue) {
+        let products = JSON.parse(localStorage.getItem("products"));
+        let search = new SearchService();
+
+        if (productValue.length < 2) {
+            this.showProduct();
+        }
+        else {
+            this.showProduct(search.findProducts(productValue, products));
+        }
     }
 
-    searchProduct(productValue){
-        return;
+    showClients(clients) {
+        if (clients == null) {
+            clients = auth.users;
+        }
+        let clientsTemplate = document.querySelector("#adminClientTemplate").innerHTML;
+        let adminOut = document.querySelector("#adminClientsOut");
+        adminOut.innerHTML = "";
+
+        clients.forEach(user => {
+            if (user.userRole == "client") {
+                let renderedHtml = Mustache.render(clientsTemplate, user);
+                adminOut.insertAdjacentHTML("beforeend", renderedHtml);
+                let deleteButton = adminOut.lastElementChild.querySelector(".adminDelete");
+                deleteButton.addEventListener("click", () => {
+                    if (confirm("Are you sure you want to delete this customer?")) {
+                        this.deleteClient(user.userId);
+                    }
+                })
+            }
+
+        });
     }
 
-    showClients() {
-        return;
+    deleteClient(clientId) {
+        for (let i = 0; i < auth.users.length; i++) {
+            if (auth.users[i].userId == clientId) {
+                auth.users.splice(i, 1);
+                localStorage.setItem("users", JSON.stringify(auth.users));
+                this.showClients();
+                return;
+            }
+        }
     }
 
-    deleteClient() {
-        return;
+
+    searchClient(value) {
+        let clients = [];
+        auth.users.forEach(user => {
+            if (user.userRole == "client") {
+                if (user.name.toLowerCase().includes(value.toLowerCase()) || user.email.toLowerCase().includes(value.toLowerCase()) || user.phone.includes(value)) {
+                    clients.push(user);
+                }
+            }
+        });
+        this.showClients(clients);
     }
 
-    showOrders() {
-        return;
+    showOrders(orders) {
+        if (orders == null) {
+            orders = orderService.allOrders;
+        }
+        let orderTemplate = document.querySelector("#adminOrderTemplate").innerHTML;
+        let adminOut = document.querySelector("#adminOrdersOut");
+        adminOut.innerHTML = "";
+
+        orders.forEach(order => {
+            order.customerName = "Deleted";
+            auth.users.forEach(user => {
+                if (user.userId == order.userId){
+                    order.customerName = user.name;
+                }
+            });
+
+            let renderedHtml = Mustache.render(orderTemplate, order);
+            adminOut.insertAdjacentHTML("beforeend", renderedHtml);
+
+            let status = adminOut.lastElementChild.querySelector(".adminOrderStatus");
+            status.value = order.status;
+            status.addEventListener("change", () => orderService.changeStatus(order.orderId, status.value));
+        });
     }
 
-    manageOrder() {
-        return;
-    }
 }
 
 class Client extends User {
@@ -281,8 +445,8 @@ class CartItem {
 class Cart {
     cartItems = [];
     orderItems = [];
-    orderTotal =0;
-    
+    orderTotal = 0;
+
     constructor() {
         let user = auth.checkUser();
         if (user != null && user.cart != null) {
@@ -348,7 +512,7 @@ class Cart {
                         quantity: item.productQuantity,
                         total: product.price * item.productQuantity
                     };
-                    cartProduct.productId=product.id;
+                    cartProduct.productId = product.id;
                     this.orderItems.push(cartProduct);
                     let renderedHtml = Mustache.render(cartTemplate, cartProduct);
                     cartOut.insertAdjacentHTML("beforeend", renderedHtml);
@@ -358,7 +522,7 @@ class Cart {
                     let cartRemoveButton = cartOut.lastElementChild.querySelector(".removeFromCart");
                     total += cartProduct.total;
 
-                    this.orderTotal = total+delivery;
+                    this.orderTotal = total + delivery;
                     cartSubTotal.textContent = "£" + total.toFixed(2);
                     cartTotal.textContent = "£" + this.orderTotal.toFixed(2);
                     cartDecButton.addEventListener("click", () => {
@@ -403,7 +567,7 @@ class Cart {
             checkoutDiv.style.display = "none";
         })
 
-        checkoutForm.addEventListener("submit", (e)=> {
+        checkoutForm.addEventListener("submit", (e) => {
             e.preventDefault();
             let user = auth.checkUser();
             let order = new Order(user.userId, this.orderItems, this.orderTotal.toFixed(2), checkoutForm.address.value, checkoutForm.comment.value);
@@ -446,7 +610,7 @@ class OrderService {
         }
     }
     addOrder(order) {
-        order.orderId = this.allOrders.length+1;
+        order.orderId = this.allOrders.length + 1;
         order.date = new Date().toLocaleDateString();
         this.allOrders.push(order);
         this.saveOrder();
@@ -556,4 +720,27 @@ if (document.querySelector("#cartOut") != null) {
     cart.showCart();
     cart.makeOrder();
     document.querySelector("#clearCart").addEventListener("click", () => cart.clearCart());
+}
+
+if (document.querySelector("#adminPanel") != null) {
+    let user = auth.checkUser();
+    if (user == null) {
+        window.location.href = "login.html";
+    }
+    else if (user.userRole != "admin") {
+        window.location.href = "account.html"
+    }
+    else {
+        let admin = new Admin(user.name, user.email, user.password);
+        admin.userId = user.userId
+        let productSearch = document.querySelector("#adminProductSearch");
+        let clientSearch = document.querySelector("#adminClientSearch");
+        admin.showProduct();
+        admin.showClients();
+        admin.showOrders();
+        document.querySelector("#addProductButton").addEventListener("click", () => admin.addProduct())
+        document.querySelector("#adminExit").addEventListener("click", () => auth.exit());
+        productSearch.addEventListener("input", () => admin.searchProduct(productSearch.value));
+        clientSearch.addEventListener("input", () => admin.searchClient(clientSearch.value));
+    }
 }

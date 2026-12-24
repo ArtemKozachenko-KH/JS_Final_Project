@@ -1766,8 +1766,301 @@ nav .active {
     color: white;
 }
 
+.adminOrderStatus {
+    padding: 10px;
+    background-color: #202020;
+    color: white;
+    border: 1px solid #666;
+    cursor: pointer;
+}
 
+#adminOrders summary {
+    color: #b88a58;
+    cursor: pointer;
+}
 
+#adminOrders details p {
+    margin-top: 10px;
+    color: #ccc;
+}
+
+/* PROJECTS */
+
+.projects-page {
+    background: #121212;
+    color: white;
+    padding-bottom: 50px;
+}
+
+#projectsHero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 550px;
+    overflow: hidden;
+}
+
+#projectsVideo {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 75%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#projectsHero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        #121212 15%,
+        rgba(18, 18, 18, 0.8) 30%,
+        transparent 65%
+    );
+}
+
+#projectsHeroText {
+    position: relative;
+    z-index: 1;
+    padding: 60px 4%;
+}
+
+#projectsHeroText p {
+    color: #b99161;
+    letter-spacing: 4px;
+    font-size: 14px;
+}
+
+#projectsHeroText h1 {
+    font-size: clamp(40px, 5vw, 80px);
+    font-weight: 400;
+    margin: 25px 0;
+    line-height: 1.1;
+}
+
+#projectsHeroText span {
+    color: #bdbdbd;
+    font-size: 18px;
+}
+
+#projectsSection {
+    padding: 50px 4%;
+}
+
+#projectsSection h2 {
+    font-size: 36px;
+    font-weight: 400;
+    margin-bottom: 30px;
+}
+
+#projectsOut {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.projectCard {
+    background: #191919;
+    border: 1px solid #383838;
+    overflow: hidden;
+}
+
+.projectCard img {
+    display: block;
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.projectCard:hover img {
+    transform: scale(1.03);
+}
+
+.projectInfo {
+    padding: 25px;
+}
+
+.projectInfo p {
+    color: #b99161;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.projectInfo h3 {
+    font-size: 28px;
+    font-weight: 400;
+    margin-bottom: 10px;
+}
+
+.projectInfo span {
+    color: #aaa;
+    font-size: 15px;
+}
+
+#projectContact {
+    margin: 0 4%;
+    padding: 35px;
+    border: 1px solid #383838;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+#projectContact h2 {
+    font-size: 32px;
+    font-weight: 400;
+}
+
+#projectContact a {
+    background: #b99161;
+    color: white;
+    padding: 16px 25px;
+    text-decoration: none;
+    text-align: center;
+}
+
+#projectContact a:hover {
+    background: #a47c4d;
+}
+
+/* CONTACTS */
+
+#body.contact-page {
+    background: #121212;
+    color: white;
+}
+
+#contactHero {
+    display: grid;
+    grid-template-columns: 42% 58%;
+    min-height: 600px;
+}
+
+#contactMain {
+    padding: 45px 12%;
+}
+
+#contactMain h1 {
+    font-size: clamp(40px, 4.8vw, 85px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 0 0 40px;
+}
+
+.contactRow {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.contactRow > img {
+    width: 40px;
+    height: 40px;
+    margin-top: 8px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.contactDetails {
+    border-left: 1px solid #b99161;
+    padding-left: 25px;
+    min-width: 0;
+}
+
+.contactDetails h2 {
+    font-size: 28px;
+    font-weight: 400;
+    margin: 0 0 5px;
+}
+
+.contactDetails p {
+    color: #ccc;
+    font-size: 17px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#discussProject {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: #b99161;
+    color: white;
+    padding: 15px 25px;
+    margin-top: 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+#discussProject img {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
+}
+
+#discussProject:hover {
+    background: #a47c4d;
+}
+
+#contactHouse {
+    position: relative;
+    overflow: hidden;
+}
+
+#contactHouse img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#contactHours {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid #444;
+    border-bottom: 1px solid #444;
+    padding: 30px 15%;
+}
+
+.contactSchedule {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 25px;
+    gap:25px;
+}
+
+.contactSchedule:first-child {
+    border-right: 1px solid #444;
+}
+
+.contactSchedule h2 {
+    font-size: 27px;
+    font-weight: 400;
+    margin: 0 0 8px;
+}
+
+.contactSchedule p {
+    font-size: 17px;
+    color: #ccc;
+    margin: 0;
+}
+
+.contactSchedule img {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+}
 
 @media (max-width: 1050px) {
 
@@ -1829,6 +2122,34 @@ nav .active {
 
     #adminContent {
         padding: 25px 3%;
+    }
+
+    .projectCard img {
+        height: 240px;
+    }
+
+    .projectInfo h3 {
+        font-size: 23px;
+    }
+
+    #contactMain {
+        padding: 40px 7%;
+    }
+
+    .contactRow {
+        gap: 15px;
+    }
+
+    .contactDetails {
+        padding-left: 15px;
+    }
+
+    .contactDetails p {
+        font-size: 15px;
+    }
+
+    #contactHours {
+        padding: 25px 5%;
     }
 }
 
@@ -2040,6 +2361,55 @@ nav .active {
     #addProductButton {
         padding: 10px 15px;
     }
+
+    #projectsHero {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    #projectsHeroText {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 40px 5%;
+        text-align: center;
+        order: -1;
+    }
+
+    #projectsVideo {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    #projectsHero::after {
+        display: none;
+    }
+
+    #projectsOut {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #projectContact {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    #contactHero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    #contactMain {
+        padding: 35px 6%;
+    }
+
+    #contactHouse {
+        aspect-ratio: 3 / 2;
+    }
+
+    #contactMain h1 {
+        font-size: 48px;
+    }
 }
 
 
@@ -2171,6 +2541,48 @@ nav .active {
     }
 
     #checkoutBlock h2 {
+        font-size: 23px;
+    }
+
+
+     #projectsOut {
+        grid-template-columns: 1fr;
+    }
+
+    #projectsSection h2 {
+        font-size: 28px;
+    }
+
+    .projectCard img {
+        height: 260px;
+    }
+
+    #projectsHeroText span {
+        font-size: 15px;
+    }
+
+    #projectContact h2 {
+        font-size: 26px;
+    }
+
+    #contactMain h1 {
+        font-size: 40px;
+    }
+
+    #contactHours {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .contactSchedule {
+        justify-content: flex-start;
+    }
+
+    .contactSchedule:first-child {
+        border-right: none;
+    }
+
+    .contactSchedule h2 {
         font-size: 23px;
     }
 }

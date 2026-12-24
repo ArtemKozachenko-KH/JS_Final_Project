@@ -248,13 +248,13 @@ class CategoryService {
 class SearchService {
     findedProducts = [];
 
-    findProducts(text) {
+    findProducts(text, list) {
         this.findedProducts = [];
-        if (text.length >= 3) {
+        if (text.length >= 2) {
 
-            for (let i = 0; i < catalog.productsList.length; i++) {
-                if (catalog.productsList[i].title.toLowerCase().includes(text.toLowerCase())) {
-                    this.findedProducts.push(catalog.productsList[i])
+            for (let i = 0; i < list.length; i++) {
+                if (list[i].title.toLowerCase().includes(text.toLowerCase())) {
+                    this.findedProducts.push(list[i])
                 }
             }
             return this.findedProducts;
@@ -354,7 +354,7 @@ showResult.className = "showResult";
 catalog.checkCatalog()
     .then(() => category.checkCategory());
 
-searchInput.addEventListener("input", () => search.showSearchProducts(search.findProducts(searchInput.value)))
+searchInput.addEventListener("input", () => search.showSearchProducts(search.findProducts(searchInput.value, catalog.productsList)))
 
 showResult.addEventListener("click", () => {
     catalog.renderCatalog(search.findedProducts);
